@@ -8,8 +8,39 @@ const nailExcelShortcut = nailExcel + "/learn/move-like-a-pro?ex=jump-to-edge";
 const nailExcelFormula = nailExcel + "/sumif-practice";
 const nailExcelTables = nailExcel + "/learn/excel-tables?ex=table-ctrl-t";
 const makerNotes = "https://github.com/sancarn/awesome-excel/pull/57";
+const nexalys = "https://nexalys.app/en";
+const nexalysExercises = nexalys + "/excel-exercises/";
+const nexalysWorkbook = "https://learn.nexalys.app/en/exercise?e=split-expenses";
+const nexalysShortcuts = nexalys + "/learn-excel/keyboard-shortcuts/";
+const nexalysFormatting = nexalys + "/learn-excel/format-cells/";
+const nexalysFacts = nexalys + "/facts/";
 
 const sites = [
+  {
+    name: "Nexalys", website: nexalys + "/",
+    overall: {
+      score: 6,
+      review: "I love the Excel style ribbon and it seems to be largely compatible/implemented with most things I'd expect in Excel.",
+      recommendation: "Course is definitely recommended, although currently lacks a large amount of training and functionality regarding OfficeScripts, PowerQuery and VBA. If these aren't required for you, I'd recommend this in a heartbeat.",
+      attribution: "~Sancarn 31/12/2026"
+    },
+    worksheet: nexalysWorkbook, curriculum: nexalysExercises,
+    pricing: {
+      date: "31 Dec 2026",
+      free: "50 exercise files and written solutions. Up to three graded exercises across the site and lessons, subject to the AI usage limit.",
+      plans: [
+        ["Exercise Pass", "€4.99 for 7 days of exercises and cases, up to 20 corrections a day."],
+        ["Self-paced", "€29.99 for 90 days including courses."],
+        ["Guided", "€49.99 for 90 days including a personalised path and custom exercises."]
+      ],
+      source: nexalys + "/pricing/",
+      extra: {
+        label: "Tax and billing",
+        notes: ["One-off payments with no automatic renewal. Prices exclude VAT. Nexalys charges in US dollars at the day’s exchange rate."],
+        link: "Free trial limits", url: nexalysFacts
+      }
+    }
+  },
   {
     name: "SheetTutor", website: sheetTutor + "/",
     overall: {
@@ -122,6 +153,7 @@ const features = [
   {
     topic: "Access & cost", name: "Start without an account",
     cells: [
+      ["Yes", "Open an exercise as a guest", "The weekend expenses exercise opened directly. We added sheets, built tables and submitted answers without registering.", nexalysWorkbook],
       ["Yes", "Free task library", "Open a task and work through the sheet without registering.", sheetTutor + "/about"],
       ["Yes", "Free lessons", "Lessons and the general skills test can be opened without registration.", cellByCell + "/test"],
       ["Yes", "First unit and test", "Start the first unit or the ten-task skills test without registering.", workGym + "/excel/"],
@@ -132,6 +164,7 @@ const features = [
   {
     topic: "Access & cost", name: "Free access to the course",
     cells: [
+      ["Limited", "Free solutions, capped grading", "The files and written answers stay free. The trial covers up to three graded exercises, including lesson exercises, and can end earlier at the AI limit. Continuing the course requires a 90-day plan.", nexalysFacts],
       ["Yes", "Free courses and tasks", "The independent project offers free browser practice and ordered courses.", sheetTutor + "/courses"],
       ["Yes", "Full lesson sequence", "The free course spans beginner formulas, lookups, PivotTables and dynamic arrays.", cellByCell + "/learn"],
       ["Limited", "Introductory unit free", "Later units require paid access after any time-limited trial. The free skills test samples later topics.", workGym + "/excel/"],
@@ -142,6 +175,7 @@ const features = [
   {
     topic: "Access & cost", name: "Sync progress across devices",
     cells: [
+      ["Yes", "With an account", "Nexalys says signing in carries the skills profile and progress across devices. We tested as a guest.", nexalysFacts],
       ["No", "Saved on this device", "The course catalogue describes progress as local to the device.", sheetTutor + "/courses"],
       ["Yes", "Optional free account", "The maker describes local progress by default and cross-device sync when signed in.", makerNotes],
       ["Yes", "With an account", "Test results stay in the browser or can be saved to a signed-in account.", workGym + "/excel/test/"],
@@ -152,6 +186,7 @@ const features = [
   {
     topic: "Learning workflow", name: "Guided worksheet practice",
     cells: [
+      ["Yes", "Checks the method as well as the total", "With 120 in B4 and =B7/B8 in B9, typing 600 in B7 earned 2/3. Replacing it with =SUM(B2:B6) earned 3/3. The replay demonstrated the formula in the sheet. The Professor’s detailed correction was unavailable on both attempts.", nexalysWorkbook],
       ["Yes", "Choose the rows, then build the formula", "In the conditional-sum task, choose which paid orders count toward October sales. A refund and a date outside October test your choices before you write the formula.", sheetTutor + "/tasks/sumifs-multiple-criteria/game"],
       ["Yes", "Checked lesson steps", "The SUM lesson progresses from a first range through AutoSum to a weekend subtotal.", cellByCell + "/lesson/sum"],
       ["Yes", "Worked example and drills", "The first lesson combines cell entry, typed values, text-number repair and date arithmetic.", workGym + "/excel/worksheet-basics/"],
@@ -163,6 +198,7 @@ const features = [
     topic: "Learning workflow", name: "Non-blocking lessons",
     note: "Can you reach later teaching material in the same lesson without getting the current practice question right? A quiz after the teaching material can still be required for XP or lesson completion.",
     cells: [
+      ["Yes", "Skip practice within a lesson", "Under Courses → D9 → LAMBDA, the final Maîtriser tab opened from S’exercer without loading or solving the exercise. The course pane appeared in French with EN selected, although the weekend exercise was in English.", nexalysWorkbook],
       ["No", "Blocked on the duplicate-email question", "In “Find and flag duplicate values”, a learner selected the later copies of repeated email addresses. The task expected the first copy of each address too. The learner could not skip ahead to build the formula.", sheetTutor + "/tasks/flag-duplicates/game"],
       ["Yes", "Skip a lesson step after revealing the answer", "In the SUM and AutoSum lesson, open the available hints and select Show answer. Then select Skip this step to continue without solving it.", cellByCell + "/lesson/sum"],
       ["Yes", "Jump to another exercise in the lesson", "In “Cells, data types and editing”, select a later exercise using the dots at the top. You can open it while the current exercise is still unsolved.", workGym + "/excel/worksheet-basics/"],
@@ -173,6 +209,7 @@ const features = [
   {
     topic: "Learning workflow", name: "Gamified learning",
     cells: [
+      ["Limited", "Day streak and progress", "The FAQ describes a day streak. The exercise list tracked work completed and work to review. We could not verify points, ranks or reward unlocks.", nexalys + "/faq/"],
       ["Unverified", "Points-based rewards unconfirmed", "Course checkpoints record completed work and help used. We could not verify a system where practice earns points toward a rank, badge or unlock.", sheetTutor + "/courses"],
       ["Yes", "XP unlocks named ranks", "Solving daily formula puzzles earns XP. The progress page shows how much XP is needed for the next level and the ranks reached along the way, including Formula Apprentice at level 3.", cellByCell + "/progress"],
       ["Yes", "Course points determine rank", "Points earned across courses count toward a weekly leaderboard. The weekly standings start over each Monday.", workGym + "/leaderboard/"],
@@ -183,6 +220,7 @@ const features = [
   {
     topic: "Learning workflow", name: "Formula troubleshooting",
     cells: [
+      ["Yes", "Diagnose errors and fix references", "The free VLOOKUP solution distinguishes a missing code from a lookup range that shifted during fill-down. It shows how to lock the price list.", nexalysExercises + "vlookup/"],
       ["Yes", "Repair a workbook", "Workshops cover incomplete ranges, copied-formula exceptions and changed-input checks across a report.", sheetTutor + "/workshops"],
       ["Yes", "Diagnose by error code", "A missing key, a trailing space and a number stored as text can all cause the same lookup error. Small repair exercises let you change the data or the formula.", cellByCell + "/errors/na"],
       ["Yes", "Formula auditing lesson", "The course includes tracing formula errors in a simulated workbook. Ongoing access to this unit is paid.", workGym + "/excel/trace-errors/"],
@@ -193,6 +231,7 @@ const features = [
   {
     topic: "Learning workflow", name: "Download practice data as XLSX",
     cells: [
+      ["Yes", "Individual workbooks with solutions", "The weekend XLSX downloaded without signing in and contained Read me, Weekend and Solution sheets. Nexalys’s own File → Open rejected this file twice, though it imported a simple two-column XLSX.", nexalysExercises + "split-expenses/"],
       ["Yes", "Task-matched workbooks", "The SUMIFS page pairs its examples with downloadable workbooks, including specific date and criteria variations.", sheetTutor + "/tasks/sumifs-multiple-criteria"],
       ["Unverified", "Lesson files unconfirmed", "The inspected lesson offers a browser worksheet. We did not confirm a corresponding practice-data download for the course.", cellByCell + "/lesson/sum"],
       ["Yes", "Separate dataset library", "The retail-sales dataset is available as a four-sheet Excel workbook with suggested projects. This is a dataset download, separate from lesson grading.", workGym + "/datasets/retail-sales/"],
@@ -203,6 +242,7 @@ const features = [
   {
     topic: "Desktop Excel practice", name: "Full Windows Excel ribbon",
     cells: [
+      ["Limited", "Tabbed ribbon with KeyTips", "Home, Insert, Page Layout, Formulas, Data, Review and View are present, with contextual Table Design and PivotTable tabs. Chart insertion, Split and Macros were disabled in the exercise.", nexalysWorkbook],
       ["No", "Task-specific worksheet", "The SUMIFS practice sheet has a formula bar and lesson controls. You can download the workbook and use the full ribbon in your own copy of Excel.", sheetTutor + "/tasks/sumifs-multiple-criteria/practice"],
       ["No", "Compact worksheet toolbar", "The playground groups actions such as Bold, Sort, Table and Chart in a toolbar. It does not reproduce the desktop ribbon tabs.", cellByCell + "/playground"],
       ["Limited", "Excel-style ribbon simulator", "The playground includes Home, Insert, Page Layout, Formulas, Data, Review, View, Automate and Developer tabs. It is the closest match here for learning where commands live. Complete desktop command coverage is unverified.", workGym + "/playground/excel/"],
@@ -213,6 +253,10 @@ const features = [
   {
     topic: "Desktop Excel practice", name: "Copy, paste, undo and redo (Ctrl+C/V/Z/Y)",
     cells: [
+      {
+        simulator: rating("Yes", "Ctrl+C on B2 and Ctrl+V in F2 copied 2. Ctrl+Z cleared F2 and Ctrl+Y restored 2.", nexalysWorkbook),
+        course: rating("Yes", "The free keyboard guide covers copying, cutting, pasting and undoing or redoing an edit.", nexalysShortcuts)
+      },
       {
         simulator: rating("Limited", "In the SUMIFS sheet we copied and pasted a cell in Edge. Worksheet undo and redo with Ctrl+Z and Ctrl+Y remain unverified.", sheetTutor + "/tasks/sumifs-multiple-criteria/practice"),
         course: rating("Unverified", "The shortcut trainer quizzes all four key combinations. A lesson teaching the editing shortcuts remains unverified.", sheetTutor + "/shortcuts")
@@ -240,6 +284,10 @@ const features = [
     note: "Platform-specific yes means the simulator supports all the shortcut practice its host allows. In a regular Chrome or Edge tab, Ctrl+T opens a new tab before the worksheet can use it to create a table. A Simulator rating of Yes means you can practise all four shortcuts on the keyboard, including creating a table with Ctrl+T.",
     cells: [
       {
+        simulator: rating("Platform-specific yes", "Ctrl+B, Ctrl+U and Ctrl+I styled A1. Ctrl+T opened Create Table for A1:B5 when sent to the grid in automated Chromium on Windows.", nexalysWorkbook),
+        course: rating("Yes", "The free guide teaches the three text styles and Ctrl+T to turn a list into a table.", nexalysShortcuts)
+      },
+      {
         simulator: rating("Unverified", "Using these four key combinations in the worksheet remains unverified.", sheetTutor + "/tasks/sumifs-multiple-criteria/practice"),
         course: rating("Unverified", "The recall trainer covers bold, underline, italic and table creation. A lesson teaching these shortcuts remains unverified.", sheetTutor + "/shortcuts")
       },
@@ -265,6 +313,10 @@ const features = [
     topic: "Desktop Excel practice", name: "Alt ribbon sequences (e.g. Alt, H, V)",
     cells: [
       {
+        simulator: rating("Yes", "Alt showed KeyTips. H then V opened Paste and Enter pasted the copied value in G2. Alt, H, A, C centred A2 and Alt, H, W enabled wrapping.", nexalysWorkbook),
+        course: rating("Yes", "The keyboard guide explains KeyTips with sequences to centre cells and delete columns.", nexalysShortcuts)
+      },
+      {
         simulator: rating("Unverified", "We could not confirm that Alt, H, V executes Paste in a practice worksheet.", sheetTutor + "/tasks/sumifs-multiple-criteria/practice"),
         course: rating("Unverified", "The shortcut trainer offers recall drills for Windows ribbon sequences. A KeyTips lesson remains unverified.", sheetTutor + "/shortcuts")
       },
@@ -287,6 +339,10 @@ const features = [
     ]
   },
   tool("Conditional sums (SUMIFS)", {
+    Nexalys: {
+      simulator: rating("Yes", "=SUMIFS(B2:B5,A2:A5,\"Jan\") returned 6 for the two January rows.", nexalysWorkbook),
+      course: rating("Yes", "Exercise 21 totals invoices by region and payment status.", nexalysExercises + "sumifs/")
+    },
     SheetTutor: exercise(sheetTutor + "/tasks/sumifs-multiple-criteria/game",
       "Choose qualifying orders and build the formula in the worksheet.", "The guided task uses October sales, including a refund, to teach multiple criteria."),
     "Cell by Cell": {
@@ -305,6 +361,10 @@ const features = [
     }
   }),
   tool("Dynamic-array formulas", {
+    Nexalys: {
+      simulator: rating("Yes", "=SORT(UNIQUE(FILTER(A2:A5,B2:B5>2))) spilled Feb, Jan and Mar into E7:E9.", nexalysWorkbook),
+      course: rating("Yes", "Exercise 45 builds a list of distinct cities and filters orders by amount.", nexalysExercises + "filter-sort-unique/")
+    },
     SheetTutor: exercise(sheetTutor + "/array-course",
       "Change the source data and inspect the resulting spill range.", "The array course builds reports with spill references and multiple criteria."),
     "Cell by Cell": exercise(cellByCell + "/lesson/spill-unique-sort",
@@ -319,6 +379,10 @@ const features = [
       "Build spilled results with UNIQUE and SORT and nest SORT with FILTER.", "The Modern Excel unit covers filtering, sorting and removing duplicates from spilled arrays.")
   }),
   tool("PivotTable practice", {
+    Nexalys: {
+      simulator: rating("Yes", "Insert → PivotTable on A1:B5 with Month in Rows and Units in Values returned Jan 6, Feb 3, Mar 5 and a grand total of 14.", nexalysWorkbook),
+      course: rating("Yes", "Exercise 33 puts Store in Rows and summarises Amount and Quantity in Values.", nexalysExercises + "pivot-table/")
+    },
     SheetTutor: exercise(sheetTutor + "/pivot-course",
       "Change report fields and filters against the original records.", "The reporting course covers grouping, filtering and interpreting the result."),
     "Cell by Cell": exercise(cellByCell + "/lesson/pivot-filter-sort",
@@ -331,15 +395,24 @@ const features = [
     }
   }),
   tool("Power Query practice", {
+    Nexalys: {
+      simulator: rating("No", "Get Data → From Text/CSV let us choose a delimiter and load a table. The preview had no Transform Data option and Queries & Connections was disabled.", nexalysWorkbook),
+      course: rating("No", "Nexalys explicitly excludes Power Query from the current curriculum.", nexalysFacts)
+    },
     "Cell by Cell": { simulator: rating("No", "The maker explicitly excludes Power Query from the worksheet engine.", makerNotes) },
     "The Work Gym": exercise(workGym + "/excel/power-query-merge/",
       "Merge and append data in the simulated query editor.", "The course teaches query joins and appends. The free placement test samples a query task.")
   }),
   tool("Office Scripts practice", {
+    Nexalys: { simulator: rating("Unverified", "The exercise ribbon has no Automate tab. We could not find an Office Scripts editor or Run command.", nexalysWorkbook) },
     "The Work Gym": exercise(workGym + "/excel/office-scripts-first/",
       "Open the code editor, run a script and check the cell it changed.", "The paid unit teaches how to find a sheet and write to a range.")
   }),
   tool("VBA macros", {
+    Nexalys: {
+      simulator: rating("No", "View → Macros and the sheet tab’s View Code command were disabled.", nexalysWorkbook),
+      course: rating("No", "Nexalys explicitly excludes VBA from the current curriculum.", nexalysFacts)
+    },
     SheetTutor: { course: rating("Unverified", "The shortcut reference covers opening the VBA editor. A course on writing or running VBA was not identified.", sheetTutor + "/shortcuts") },
     "Cell by Cell": { simulator: rating("No", "The maker explicitly excludes VBA from the worksheet engine.", makerNotes) },
     "The Work Gym": {
@@ -348,6 +421,10 @@ const features = [
     }
   }),
   tool("Charts", {
+    Nexalys: {
+      simulator: rating("No", "With the populated A1:B6 range selected, Insert → Column Chart was greyed out. Clicking it did not open the chart gallery.", nexalysWorkbook),
+      course: rating("Unverified", "The overview lists charts, but we could not identify a chart-building lesson in the course pane.", nexalysFacts)
+    },
     SheetTutor: exercise(sheetTutor + "/workshops/charts",
       "Group the source data and change the chart type to compare the results.", "The workshop covers trends over time, part-to-whole comparisons and combination charts."),
     "Cell by Cell": exercise(cellByCell + "/lesson/column-chart",
@@ -358,12 +435,20 @@ const features = [
       "Build a chart from a worksheet range and widen the range to add another series.", "The charts unit covers chart types, data ranges, formatting and dashboards.")
   }),
   tool("Slicers", {
+    Nexalys: {
+      simulator: rating("No", "Insert Slicer was disabled both in Table Design and in PivotTable Analyze with a populated report selected.", nexalysWorkbook),
+      course: rating("Yes", "The Courses pane lists table slicers in D7 and grouping, slicers and timelines in D8. We did not verify the practice steps.", nexalysWorkbook)
+    },
     SheetTutor: exercise(sheetTutor + "/workshops/linked-slicers",
       "Choose multiple items and connect the slicer to two reports.", "The workshop shows how report connections determine which PivotTables a slicer filters."),
     "The Work Gym": exercise(workGym + "/excel/pivot-group-filter/",
       "Insert a Channel slicer and select Web to filter the PivotTable.", "The PivotTable lesson includes an exercise on slicers and how filters combine.")
   }),
   tool("Conditional formatting", {
+    Nexalys: {
+      simulator: rating("Yes", "A Greater Than rule set to 3 on B2:B5 highlighted 4 and 5 only.", nexalysWorkbook),
+      course: rating("Yes", "Exercise 11 covers thresholds, duplicate values and data bars.", nexalysExercises + "conditional-formatting/")
+    },
     SheetTutor: exercise(sheetTutor + "/workshops/conditional-formatting",
       "Edit invoice data, reorder rules and see which cells change appearance.", "The workshop covers data bars, colour scales, icon sets and rule priority."),
     "Cell by Cell": exercise(cellByCell + "/lesson/conditional-formatting-basics",
@@ -376,14 +461,20 @@ const features = [
     }
   }),
   tool("Review · Protect a worksheet", {
+    Nexalys: { simulator: rating("Yes", "After Review → Protect Sheet, Delete on B2 displayed a protected-cell warning and left 2 in place.", nexalysWorkbook) },
     "The Work Gym": exercise(workGym + "/excel/protect-sheets/",
       "Use Protect Sheet and leave selected input cells editable.", "The lesson covers locked cells and which actions users can take on a protected sheet.")
   }),
   tool("Review · Protect workbook structure", {
+    Nexalys: { simulator: rating("Yes", "Protect Workbook disabled New Sheet and greyed out Insert, Delete, Rename and Move or Copy on the sheet tab.", nexalysWorkbook) },
     "The Work Gym": exercise(workGym + "/excel/protect-sheets/",
       "Turn on Protect Workbook to restrict changes to the arrangement of sheets.", "A separate exercise covers structure protection after the sheet-protection tasks.")
   }),
   tool("View · Freeze panes", {
+    Nexalys: {
+      simulator: rating("Yes", "Freeze Top Row kept Expense and Amount in view while scrolling past row 30.", nexalysWorkbook),
+      course: rating("Yes", "The worked guide covers freezing a row, a column or both.", nexalys + "/learn-excel/freeze-panes/")
+    },
     "Cell by Cell": exercise(cellByCell + "/lesson/freeze-panes",
       "Freeze the top row or both rows and columns while scrolling the sheet.", "The lesson uses a long table to teach how to keep headings in view."),
     "The Work Gym": exercise(workGym + "/excel/worksheets/",
@@ -392,10 +483,17 @@ const features = [
       "In a 31-row staff list, Alt, W, F, R applied Freeze Top Row through the View commands.", "The Pro lesson’s note covers Freeze Top Row, Freeze First Column and freezing at the selected cell.")
   }),
   tool("View · Split the window", {
+    Nexalys: { simulator: rating("No", "Split was greyed out on the View tab. Clicking it left the sheet in one pane.", nexalysWorkbook) },
     "The Work Gym": { simulator: rating("No", "The View tab shows Split, but selecting it does not create independently scrollable panes.", workGym + "/playground/excel/") }
   }),
-  tool("View · Save and restore custom views", {}),
+  tool("View · Save and restore custom views", {
+    Nexalys: { simulator: rating("Yes", "Before creating any tables, we saved a view called All rows, hid row 2 and chose Show. The Train row and its $160 amount returned. Custom Views was disabled with a table in the workbook.", nexalysWorkbook) }
+  }),
   tool("Home · Fonts and text styles", {
+    Nexalys: {
+      simulator: rating("Yes", "The Home controls changed A1 to 14-point Arial. Bold, italic and underline all applied together.", nexalysWorkbook),
+      course: rating("Yes", "The formatting guide covers font and size controls, text styles, borders and colours.", nexalysFormatting)
+    },
     SheetTutor: exercise(sheetTutor + "/workshops/grid-basics",
       "Apply a font family to selected cells and format characters within a cell.", "The workshop covers font changes, underline, strikethrough, subscript and superscript."),
     "Cell by Cell": {
@@ -410,6 +508,10 @@ const features = [
     }
   }),
   tool("Home · Alignment and wrap text", {
+    Nexalys: {
+      simulator: rating("Yes", "Alt, H, A, C centred Jan in A2 and Alt, H, W turned on Wrap Text.", nexalysWorkbook),
+      course: rating("Yes", "The formatting guide explains wrapping long labels and centring across a selection.", nexalysFormatting)
+    },
     SheetTutor: exercise(sheetTutor + "/workshops/grid-basics",
       "Apply alignment, wrap and text rotation to selected cells.", "The workshop shows how wrapping affects row height."),
     "The Work Gym": exercise(workGym + "/excel/text-formatting/",
@@ -419,6 +521,10 @@ const features = [
     }
   }),
   tool("Home · Number formatting", {
+    Nexalys: {
+      simulator: rating("Yes", "Percent Style displayed 3 as 300% in B3.", nexalysWorkbook),
+      course: rating("Yes", "Exercise 2 formats prices, large quantities and percentages.", nexalysExercises + "cell-formatting/")
+    },
     SheetTutor: exercise(sheetTutor + "/workshops/grid-basics",
       "Apply currency and percentage formats to ranges and inspect their stored values.", "The workshop compares display precision with the values used in calculations."),
     "Cell by Cell": exercise(cellByCell + "/lesson/formatting-shortcuts",
@@ -433,6 +539,10 @@ const features = [
       "Apply number, currency, percent, date and General formats with keyboard shortcuts.", "The lesson explains how formatting changes the display while preserving the underlying value.")
   }),
   tool("Home · Merge and unmerge cells", {
+    Nexalys: {
+      simulator: rating("Yes", "Merge & Center combined D2:E2. A second click restored separate cells.", nexalysWorkbook),
+      course: rating("Yes", "The formatting guide explains how to unmerge cells and which value survives a merge.", nexalysFormatting)
+    },
     SheetTutor: exercise(sheetTutor + "/workshops/grid-basics",
       "Merge the heading range, then unmerge it in the worksheet.", "The workshop covers how a merged heading changes the grid."),
     "The Work Gym": {
@@ -445,6 +555,7 @@ const features = [
   {
     topic: "Assessment", name: "Independent skill checks",
     cells: [
+      ["Yes", "Quiz and workbook assessment", "The free 30-question quiz scores by topic. The site also offers a separate hands-on assessment without coaching.", nexalys + "/excel-skills-test/"],
       ["Yes", "Topic checkpoints", "A checkpoint starts with blank answers and records which help was opened during that attempt.", sheetTutor + "/courses"],
       ["Yes", "Formula skills test", "Some guided lessons show the full formula, including the LAMBDA lesson. The general skills test asks you to choose your own formulas for references, conditional sums, lookups and arrays.", cellByCell + "/test"],
       ["Yes", "Placement and next lesson", "Ten tasks sample worksheet actions and formulas across four levels. The first missed level sets the ceiling for your placement and determines your starting lesson.", workGym + "/excel/test/"],
@@ -455,6 +566,7 @@ const features = [
   {
     topic: "Assessment", name: "Job or interview tests",
     cells: [
+      ["Yes", "Two downloadable mock tests", "A 20-minute case and a 30-minute test with 12 questions include answers. Run your own timer and compare your workbook with the solutions.", nexalys + "/excel-test-for-job-interview/"],
       ["Unverified", "Topic checks documented", "Course checkpoints are documented. A distinct role-specific or interview test was not confirmed.", sheetTutor + "/courses"],
       ["Yes", "Role-specific tests", "An accounting assessment uses worksheet tasks tailored to that role, alongside the general skills test.", cellByCell + "/test/accounting"],
       ["Yes", "Interview assessment", "The test page links to a longer timed interview-style assessment and describes its per-skill report.", workGym + "/excel/test/"],

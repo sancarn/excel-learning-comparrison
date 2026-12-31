@@ -38,6 +38,32 @@ const worksheetGestureGroups = [
 ];
 
 const worksheetGestureRuns = {
+  Nexalys: {
+    date: "2026-12-31", surface: "Split the cost of a weekend · new sheet", url: nexalysWorkbook,
+    menu: {
+      insertRow: ["Pass", "Insert left row 2 blank and moved Jan and 2 to row 3."],
+      deleteRow: ["Pass", "Deleting the blank row restored Jan and 2 to row 2."],
+      hideRow: ["Pass", "Row 3, containing Feb and 3, appeared immediately below row 1."],
+      unhideRow: ["Pass", "Selecting headers 1 through 3 and choosing Unhide restored row 2 and its values."],
+      insertColumn: ["Pass", "Insert left B blank and moved Units and its values to C."],
+      deleteColumn: ["Pass", "Deleting B moved Units and its values back from C."],
+      hideColumn: ["Pass", "The headers jumped from A to C and Units disappeared."],
+      unhideColumn: ["Pass", "Selecting A through C and choosing Unhide restored Units in B1 and the values below it."]
+    },
+    ui: {
+      column: ["Pass", "B1:B100, the entire column."], row: ["Pass", "A2:CV2, the entire row."],
+      cell: ["Pass", "Only B2 was selected."], range: ["Pass", "Dragging from A1 to B2 selected all four cells."],
+      rowsUp: ["Pass", "Rows 3 to 6 across A:CV."], rowsDown: ["Pass", "Rows 6 to 10 across A:CV."],
+      columnsLeft: ["Pass", "D through B across all 100 rows."], columnsRight: ["Pass", "B through D across all 100 rows."],
+      region: ["Pass", "Ctrl+A from B2 selected A1:B5 and excluded the control in D1 beyond blank column C."],
+      copy: ["Pass", "Moving green dashes appeared around A1:B2 immediately after Ctrl+C."],
+      keepCopy: ["Pass", "A1:B2 kept its moving border while D4:E5 had a separate solid outline."]
+    },
+    references: {
+      rowsUp: ["Pass", "=3:6"], rowsDown: ["Pass", "=6:10"],
+      columnsLeft: ["Pass", "Dragging D to B inserted =B:D."], columnsRight: ["Pass", "Dragging B to D inserted =B:D."]
+    }
+  },
   SheetTutor: {
     date: "2026-12-04", surface: "SUMIFS worksheet · Your turn", url: sheetTutor + "/tasks/sumifs-multiple-criteria/practice",
     menu: {
