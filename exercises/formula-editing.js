@@ -48,6 +48,35 @@ const formulaEditingGroups = [
 const nailExcelTableEvidence = ["Excel tables · exercise 1", nailExcelTables, "2026-12-09"];
 
 const formulaEditingRuns = {
+  Nexalys: {
+    date: "2026-12-31",
+    surface: "Split the cost of a weekend · new sheets · E2",
+    engine: "With A1:B5 named Sales, =SUM(Sales[Units]) returned 14 in E1.",
+    results: {
+      point: ["Pass", "=COUNTIF(A2"],
+      drag: ["Pass", "=COUNTIF(A2:A5"],
+      unionDrag: ["Pass", "Ctrl-drag added the second range and kept the first, giving =A1:A3,A5:B5."],
+      intersection: ["Fail", "After Space, dragging A2:B2 committed =A:A and selected A2:B2. E2 showed Month instead of Jan. Typing A:A directly gave the same result."],
+      column: ["Pass", "The draft read =COUNTIF(A:A with row 1 still visible."],
+      row: ["Pass", "=COUNTIF(1:1"],
+      double: ["Fail", "Double-clicking the colon selected just one character. Depending on the click position it was the colon or an adjacent A."],
+      inside: ["Pass", "=COUNTIF(A2:A5)"],
+      replace: ["Fail", 'After highlighting A:A with the mouse in either direction, dragging B2:B5 gave =COUNTIF(B2:B5A:A,"Jan").'],
+      openReplace: ["Pass", "Highlighting A2:A5 with the mouse and dragging A4:B4 gave =COUNTIF(A4:B4."],
+      middle: ["Pass", "=IF(1,B2,0)"],
+      lookup: ["Pass", '=XLOOKUP("Jan",A:A,B:B'],
+      close: ["Pass", 'E2 displayed 2. Reselecting it showed =COUNTIF(A:A,"Jan").'],
+      edge: ["Fail", "Clicking the top edge of Month inserted Sales[[#Headers],[Month]], which selects the header alone."],
+      structuredDrag: ["Pass", "=COUNTIF(Sales[Month]"],
+      suggest: ["Pass", "The list after Sales[ included Units. Typing U and pressing Tab completed the draft to =SUM(Sales[Units."],
+      growDown: ["Pass", "Entering Apr in A6 increased ROWS(Sales[Month]) from 4 to 5."],
+      growHeader: ["Pass", "Amount in C1 gained a filter and COLUMNS(Table2[#All]) returned 3."],
+      growFormula: ["Pass", "Entering =B2*20 in C2 added a header in C1 and COLUMNS(Table3[#All]) returned 3."],
+      currentRow: ["Pass", "Pointing to B2 from C2 and typing *20 produced =[@Units]*20."],
+      fill: ["Pass", "One Enter filled C2:C5 with 40, 60, 80 and 100. C3 contained =[@Units]*20."],
+      clearRows: ["Pass", "Shift+Space then Shift+Down selected A2:CV3. Delete cleared A2:B3. Jan and 4 stayed in A4:B4."]
+    }
+  },
   "The Work Gym": {
     date: "2026-11-30",
     surface: "Excel playground",

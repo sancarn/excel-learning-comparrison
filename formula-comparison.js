@@ -1,6 +1,18 @@
 const alphabeticalIndexUrl = "https://support.microsoft.com/en-us/excel/excel-functions-alphabetical";
 const pythonFunctionUrl = "https://support.microsoft.com/en-us/excel/functions/py-function";
 const formulaProfiles = {
+  Nexalys: {
+    stars: 3, workspace: "Ribbon, data import and PivotTables",
+    workspaceNote: "Open an exercise and add a blank sheet with +. Get Data imported the practice CSV as a table. File → Open added a simple XLSX sheet, and Insert → PivotTable summarised its data. Some ribbon controls, including charts, were disabled.",
+    workspaceUrl: nexalysWorkbook,
+    intellisense: ["Yes", "Completion and nested argument hints",
+      "In both editors, Tab completed =SUMI to =SUMIF( and =RANK.E to =RANK.EQ(. In =IF(1,SUM(1, the hint highlighted SUM’s second argument. Adding 2), switched the highlight to IF’s third argument.",
+      nexalysWorkbook],
+    engineUrl: nexalysWorkbook, engineLink: "Weekend exercise",
+    registryUrl: "https://learn.nexalys.app/5900.5024bc63.js",
+    method: "On 31 December 2026 the workbook registered 477 names in the Excel index. We tested a sample. =SUM(MAP(SEQUENCE(3),LAMBDA(x,x*x))) returned 14, TEXTSPLIT spilled into two cells and =PY(1) returned #NAME?.",
+    trainingNote: "Course links cover worked formulas in the 50 public exercises and named lessons in the Courses pane. For the latter, open the workbook and select Courses, then D4 for logic, D5 for text or D9 for modern functions. Free guides are listed separately."
+  },
   SheetTutor: {
     stars: 1, workspace: "Task worksheets and workshops",
     workspaceNote: "Enter your own formulas, change source cells and recalculate. Each sheet opens around a particular exercise or workshop.",
@@ -168,7 +180,11 @@ function addFunctionResult(cell, name, record, site) {
   const evidence = record.runtime === "Unknown function" ? "Returned #NAME?" : record.runtime;
   cell.append(formulaLink(evidence, record.runtimeUrl));
   let trainingLabel = record.courseReference ? "Course function reference" : record.training;
-  if (name === "LAMBDA" && record.training === "Course") {
+  if (record.trainingUrl === nexalysWorkbook) {
+    const module = ["SWITCH", "CHOOSE"].includes(name) ? "D4" : name === "TEXT" ? "D5" : "D9";
+    const lesson = ["MAP", "BYROW", "REDUCE"].includes(name) ? "LAMBDA" : name;
+    trainingLabel = "Open workbook → Courses → " + module + " → " + lesson;
+  } else if (name === "LAMBDA" && record.training === "Course") {
     trainingLabel = ["The Work Gym", "FormulaStreak", "Nail Excel"].includes(site.name) ? "Paid course lesson" : "Free course lesson";
   }
   cell.append(element("span", "Training", "rating-label"), formulaLink(trainingLabel, record.trainingUrl));
@@ -368,7 +384,7 @@ function addFormulaComparison(group, rankedSites) {
     formulaLink("Microsoft’s alphabetical index", alphabeticalIndexUrl));
   const training = featureRows(group, "Formula training", "formula-training");
   training.heading.append(element("span", "Functions with a linked learning resource", "cell-note"));
-  training.detail.cells[0].textContent = "Course counts include named lesson topics and functions used in worked formulas. Expand a list to browse the names. Use the lookup for a direct lesson or guide.";
+  training.detail.cells[0].textContent = "Course counts include named lesson topics and functions used in worked formulas. Expand a list to browse the names. Use the lookup to find a lesson or guide.";
 
   const lookup = group.insertRow();
   const heading = element("th");

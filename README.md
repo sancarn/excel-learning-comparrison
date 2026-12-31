@@ -1,10 +1,26 @@
 # Excel Learning Comparison
 
-A side-by-side comparison of SheetTutor, Cell by Cell, The Work Gym, FormulaStreak and Nail Excel. It covers pricing, teaching style, gamification and how closely the practice sheets reproduce working in desktop Excel.
+A side-by-side comparison of SheetTutor, Cell by Cell, The Work Gym, FormulaStreak, Nail Excel and Nexalys. It covers pricing, teaching style, gamification and how closely the practice sheets reproduce working in desktop Excel.
 
 Open [index.html](index.html) for the homepage or [comparison.html](comparison.html) for the full matrix. Select a feature name to see the evidence for each site. Both pages run directly from disk without a build or dependencies.
 
 The pricing, feature ratings and source links live in [comparison.js](comparison.js). The simulator and formula section uses [formula-data.js](formula-data.js) for function inventories and lesson links. Its lookup covers the 521 names in Microsoft's alphabetical index and six additional names, including Python in Excel (`PY`).
+
+## Reproduce the Nexalys benchmark
+
+The [weekend expenses exercise](https://learn.nexalys.app/en/exercise?e=split-expenses) was tested as a guest in Chromium 148 on Windows on 31 December 2026. Use **+** beside the sheet tabs and enter the [practice data](exercises/formula-editing.csv) in A1:B5 on a new sheet. Keep the first range as plain cells. **Data → Get Data → From File → From Text/CSV** creates a table automatically. Start each header-menu sequence from a single cell so a previous whole-row selection cannot affect a column command.
+
+Use E2 for the formula-bar tests below. Drag over the exact characters with the mouse for the two replacement checks. Shift+Right can insert worksheet references while editing. For each table growth test, start with a fresh sheet and use **Insert → Table** with headers. Rename the first table to `Sales` on **Table Design** and use the assigned names for subsequent tables. The automated Ctrl+T check sent the key directly to the grid.
+
+To check the function inventory, open the exercise and read the keys of the live worksheet registry in the browser console. Compare the distinct names with `excelFunctionIndex`. Registration alone does not verify every calculation.
+
+```js
+const workbook = document.querySelector("#nxw-spreadsheet").ej2_instances[0];
+const functions = workbook.workbookFormulaModule.calculateInstance.getLibraryFormulas();
+console.log([...functions.keys()].sort());
+```
+
+The gesture and formula checks need no submission. The separate grading check uses one of the free exercises. On the original exercise sheet enter `120` in B4, `600` in B7 and `=B7/B8` in B9. Submit, choose **Back to my work** and replace only B7 with `=SUM(B2:B6)`. Compare the marks for the two identical totals.
 
 ## Rerun the worksheet gesture checks
 
